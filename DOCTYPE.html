@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шақырту</title>
+    <style>
+        /* Подключаем шрифт Finlandica (начертания от 400 до 700) */
+        @import url('https://fonts.googleapis.com/css2?family=Finlandica:ital,wght@0,400..700;1,400..700&display=swap');
+
+        :root {
+            --primary-color: #003153; /* Тёмно-синий */
+            --text-color: #000000;
+            --bg-color: #fcfbfa;
+        }
+
+        body {
+            font-family: 'Finlandica', sans-serif;
+            font-weight: 400;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Главный экран */
+        header {
+            padding: 100px 20px;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200') no-repeat center center/cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        h1 {
+            font-family: 'Finlandica', sans-serif;
+            font-weight: 700;
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .sub-title {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .date {
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-top: 1px solid var(--primary-color);
+            border-bottom: 1px solid var(--primary-color);
+            display: inline-block;
+            padding: 10px 30px;
+            margin: 20px 0;
+        }
+
+        /* Блоки контента */
+        section {
+            padding: 60px 20px;
+        }
+
+        h2, h3 {
+            font-family: 'Finlandica', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Таймер отсчета */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .countdown-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            min-width: 70px;
+        }
+
+        .countdown-num {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        /* Форма RSVP */
+        .rsvp-form {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: 'Finlandica', sans-serif;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background-color: #001f33;
+        }
+
+        footer {
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <p class="sub-title">Шақырту</p>
+            <p>ҚҰРМЕТТІ АҒАЙЫН-ТУЫС, БАУЫРЛАР, ҚҰДА-ЖЕКЖАТ, НАҒАШЫ-ЖИЕН, БӨЛЕЛЕР, ДОС-ЖАРАНДАР, ӘРІПТЕРСТЕР МЕН КӨРШІЛЕР!</p>
+            <p>СІЗДЕРДІ ҰЛЫМЫЗ ДИАР МЕН КЕЛІНІМІЗ НҰРБИБІНІҢ ҮЙЛЕНУ ТОЙЫНА АРНАЛҒАН АҚ ДАСТАРХАНЫМЫЗДЫҢ ҚАДІРЛІ ҚОНАҒЫ БОЛУҒА ШАҚЫРАМЫЗ</p> 
+            <h1>Диар & Нұрбибі</h1>
+            <div class="date">16.07.2026</div>
+            <p>Бейсенбі, сағат 19:00</p>
+        </div>
+    </header>
+        
+    <section class="container">
+        <h3>Тойға дейін қалды:</h3>
+        <div id="countdown">
+            <div class="countdown-item"><span class="countdown-num" id="days">00</span>күн</div>
+            <div class="countdown-item"><span class="countdown-num" id="hours">00</span>сағат</div>
+            <div class="countdown-item"><span class="countdown-num" id="minutes">00</span>минут</div>
+        </div>
+    </section>
+
+    <hr style="width: 50%; border: 0; border-top: 1px solid #eee;">
+
+    <section class="container" style="background-color: #f7f5f2; border-radius: 20px; padding: 60px 20px;">
+        <h2>Қатысуды растау</h2>
+        <p>Осыған байланысты барлығын жоғары деңгейде ұйымдастыру үшін, өтініш, 2026 жылдың 1 шілдесіне дейін келетініңізді растауыңызды сұраймыз</p>
+        
+        <form class="rsvp-form" id="weddingForm">
+            <input type="text" id="guestName" placeholder="Аты-жөніңіз" required>
+            
+            <select id="attendance" required>
+                <option value="" disabled selected>Келе аласыз ба?</option>
+                <option value="Иә, мен келемін">Иә, мен келемін</option>
+                <option value="Иә, жұбыммен келемін">Иә, жұбыммен келемін</option>
+                <option value="Өкінішке орай, келе алмаймын">Өкінішке орай, келе алмаймын</option>
+            </select>
+
+            <button type="submit">Жауапты жіберу</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Сұрақтар бойынша хабарласыңыздар.</p>
+    </footer>
+
+    <script>
+        // --- 1. ТАЙМЕР ОТСЧЕТА ---
+        const weddingDate = new Date(2026, 6, 16, 19, 0, 0).getTime(); 
+
+        const countdownFunction = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("countdown").innerHTML = "Той күні келді!";
+            }
+        }, 1000);
+
+        // --- 2. ОБРАБОТКА ФОРМЫ (ОТПРАВКА В GOOGLE) ---
+        document.getElementById('weddingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('guestName').value;
+            const attendance = document.getElementById('attendance').value;
+
+            const formAction = "https://docs.google.com/forms/d/e/1FAIpQLSeVOLwjW6FE6yDBCK2HUJv7Kns4l5mTV0ykW24AdrsK63G0FA/formResponse";
+            
+            const formData = new FormData();
+            formData.append('entry.1760338610', name);
+            formData.append('entry.1351830655', attendance);
+
+            fetch(formAction, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: formData
+            })
+            .then(() => {
+                alert(`Рахмет, ${name}! Сіздің жауабыңыз қабылданды.`);
+                document.getElementById('weddingForm').reset();
+            })
+            .catch((error) => {
+                alert('Қате кетті. Қайтадан байқап көріңіз.');
+                console.error(error);
+            });
+        });
+    </script>
+</body>
+</html>
